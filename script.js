@@ -224,6 +224,7 @@ setInterval(()=>{
     document.getElementById('level2').onclick=()=>{
       state.level=2; state.remaining=180; state.paused=false; msg.hidden=true;
       document.getElementById('level').textContent='2'; document.getElementById('phase').textContent='11';
+      document.getElementById('timer').textContent='3:00';
     };
   }
 },500);
