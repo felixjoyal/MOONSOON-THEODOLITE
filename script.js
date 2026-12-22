@@ -8,6 +8,8 @@ const player = { x: 120, y: 552, w: 34, h: 48, vx: 0, vy: 0, grounded: false };
 const keys = {};
 const platforms = [{x:0,y:600,w:1280,h:120},{x:0,y:600,w:420,h:120},{x:860,y:600,w:420,h:120}];
 const instrument = { x: 330, y: 536, horizontal: 0, vertical: 0 };
+const instruments=[instrument,{x:920,y:536,horizontal:0,vertical:0}];
+let activeInstrument=0;
 const receiver = { x: 1030, y: 540 };
 const puzzle = { bridge: false, gears: false, gate: false };
 let gearAngle = 0;
@@ -46,12 +48,23 @@ function render() {
   ctx.fillStyle='#e6b77e'; ctx.fillRect(player.x+5, player.y+4, 24, 18);
   ctx.fillStyle='#1d4d91'; ctx.fillRect(player.x+4, player.y+22, 26, 26);
   drawTheodolite();
+  if(state.level===2)drawSecondTheodolite();
   drawLaser();
   if (puzzle.bridge) { ctx.fillStyle='#c7b889'; ctx.fillRect(420,590,440,18); }
   drawGears();
   drawSluice();
   drawDanger();
 }
+
+function drawSecondTheodolite(){
+  const i=instruments[1]; ctx.save();ctx.translate(i.x,i.y);ctx.fillStyle='#d7a326';ctx.fillRect(-24,0,48,18);ctx.rotate(i.horizontal*Math.PI/180);ctx.fillStyle='#f1ca45';ctx.fillRect(-30,-6,60,12);ctx.restore();
+}
+
+canvas.addEventListener('click',e=>{
+  if(state.level!==2)return;
+  const rect=canvas.getBoundingClientRect(), x=(e.clientX-rect.left)*W/rect.width;
+  activeInstrument=x<W/2?0:1;
+});
 
 function drawDanger() {
   rocks.forEach(r=>{ r.y+=r.v; if(r.y>570){r.y=120;r.v+=.05;} ctx.fillStyle='#776e64'; ctx.beginPath(); ctx.arc(r.x,r.y,12,0,Math.PI*2); ctx.fill();
@@ -114,11 +127,12 @@ function drawTheodolite() {
 
 function updateInstrument() {
   if (!state.running || state.paused) return;
-  if (keys.KeyA) instrument.horizontal -= 1;
-  if (keys.KeyD) instrument.horizontal += 1;
-  if (keys.KeyW) instrument.vertical = Math.min(45, instrument.vertical+1);
-  if (keys.KeyS) instrument.vertical = Math.max(-45, instrument.vertical-1);
-  document.getElementById('angle').textContent = `${Math.round(instrument.horizontal)}° / ${Math.round(instrument.vertical)}°`;
+  const target=state.level===2?instruments[activeInstrument]:instrument;
+  if (keys.KeyA) target.horizontal -= 1;
+  if (keys.KeyD) target.horizontal += 1;
+  if (keys.KeyW) target.vertical = Math.min(45, target.vertical+1);
+  if (keys.KeyS) target.vertical = Math.max(-45, target.vertical-1);
+  document.getElementById('angle').textContent = `${activeInstrument+1}: ${Math.round(target.horizontal)}° / ${Math.round(target.vertical)}°`;
   render();
 }
 setInterval(updateInstrument, 1000/60);
