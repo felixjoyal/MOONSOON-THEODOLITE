@@ -31,6 +31,11 @@ function drawEnvironment() {
   ctx.beginPath(); ctx.moveTo(580,300); ctx.bezierCurveTo(640,330,730,330,800,300); ctx.lineTo(800,720); ctx.lineTo(580,720); ctx.fill();
   ctx.fillStyle='#92d4dd';
   for(let x=600;x<800;x+=24){ctx.fillRect(x,330+((x*7)%55),12,390);}
+  if(state.level===2){
+    ctx.fillStyle='#3b4a55';
+    for(let x=120;x<1100;x+=180){ctx.beginPath();ctx.arc(x,90,50,Math.PI,0);ctx.arc(x+55,90,40,Math.PI,0);ctx.fill();}
+    ctx.fillStyle='#5b9aa7';ctx.fillRect(390,300,170,420);ctx.fillRect(830,300,170,420);
+  }
 }
 
 function render() {
