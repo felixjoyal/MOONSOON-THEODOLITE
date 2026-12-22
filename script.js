@@ -95,6 +95,10 @@ function gameOver(reason) {
 function drawSluice() {
   ctx.fillStyle='#2d6f91'; ctx.fillRect(520,620,120,state.water ? 70 : 25);
   ctx.fillStyle='#6d5540'; ctx.fillRect(575,puzzle.gate?590:550,12,70);
+  if(state.level===2){
+    ctx.fillStyle='#2d6f91';ctx.fillRect(70,650,260,50);ctx.fillRect(950,650,260,50);
+    advanced.channels.forEach((open,i)=>{ctx.fillStyle=open?'#77c36b':'#6d5540';ctx.fillRect(180+i*380,puzzle.gate?590:550,14,70);});
+  }
   ctx.fillStyle='#bde5ed'; for(let x=520;x<640;x+=18) ctx.fillRect(x,650+(x%36)/4,10,4);
   document.getElementById('water-status').textContent=`${state.water}%`;
 }
@@ -179,7 +183,10 @@ window.addEventListener('keydown', e => {
     else {activateBridge(); puzzle.gears=!puzzle.gears;}
     document.getElementById('gear-status').textContent=(state.level===2?advanced.gearsAligned:puzzle.gears)?'ALIGNED':'LOCKED';
   }
-  if (e.code==='KeyG') { puzzle.gate=!puzzle.gate; state.water=puzzle.gate?65:30; }
+  if (e.code==='KeyG') {
+    puzzle.gate=!puzzle.gate; state.water=puzzle.gate?65:30;
+    if(state.level===2){advanced.channels=advanced.channels.map((v,i)=>i===((advanced.channels.findIndex(v=>!v)+1)%3)?!v:v);}
+  }
 });
 window.addEventListener('keyup', e => { keys[e.code]=false; });
 
