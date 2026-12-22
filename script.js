@@ -42,6 +42,14 @@ function render() {
   drawLaser();
   if (puzzle.bridge) { ctx.fillStyle='#c7b889'; ctx.fillRect(420,590,440,18); }
   drawGears();
+  drawSluice();
+}
+
+function drawSluice() {
+  ctx.fillStyle='#2d6f91'; ctx.fillRect(520,620,120,state.water ? 70 : 25);
+  ctx.fillStyle='#6d5540'; ctx.fillRect(575,puzzle.gate?590:550,12,70);
+  ctx.fillStyle='#bde5ed'; for(let x=520;x<640;x+=18) ctx.fillRect(x,650+(x%36)/4,10,4);
+  document.getElementById('water-status').textContent=`${state.water}%`;
 }
 
 function drawGears() {
@@ -118,6 +126,7 @@ window.addEventListener('keydown', e => {
   keys[e.code]=true;
   if(['Space','ArrowUp','ArrowDown'].includes(e.code)) e.preventDefault();
   if (e.code==='KeyE') { activateBridge(); puzzle.gears=!puzzle.gears; document.getElementById('gear-status').textContent=puzzle.gears?'ALIGNED':'LOCKED'; }
+  if (e.code==='KeyG') { puzzle.gate=!puzzle.gate; state.water=puzzle.gate?65:30; }
 });
 window.addEventListener('keyup', e => { keys[e.code]=false; });
 
