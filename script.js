@@ -7,6 +7,7 @@ const player = { x: 120, y: 552, w: 34, h: 48, vx: 0, vy: 0, grounded: false };
 const keys = {};
 const platforms = [{x:0,y:600,w:1280,h:120},{x:0,y:600,w:420,h:120},{x:860,y:600,w:420,h:120}];
 const instrument = { x: 330, y: 536, horizontal: 0, vertical: 0 };
+const receiver = { x: 1030, y: 540 };
 
 function drawEnvironment() {
   const sky = ctx.createLinearGradient(0, 0, 0, H);
@@ -36,6 +37,20 @@ function render() {
   ctx.fillStyle='#e6b77e'; ctx.fillRect(player.x+5, player.y+4, 24, 18);
   ctx.fillStyle='#1d4d91'; ctx.fillRect(player.x+4, player.y+22, 26, 26);
   drawTheodolite();
+  drawLaser();
+}
+
+function drawLaser() {
+  const angle = (instrument.horizontal + instrument.vertical*.15)*Math.PI/180;
+  const dx = Math.cos(angle), dy = Math.sin(angle);
+  const tx = receiver.x-instrument.x, ty = receiver.y-instrument.y;
+  const targetAngle = Math.atan2(ty,tx)*180/Math.PI;
+  const aligned = Math.abs(instrument.horizontal-targetAngle) < 7;
+  ctx.strokeStyle = aligned ? '#58ff62' : '#ff3b47';
+  ctx.lineWidth=4; ctx.setLineDash([12,8]);
+  ctx.beginPath(); ctx.moveTo(instrument.x+dx*35,instrument.y+dy*35); ctx.lineTo(receiver.x,receiver.y); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#dff'; ctx.fillRect(receiver.x-8,receiver.y-25,16,50);
+  ctx.fillStyle=aligned?'#58ff62':'#ff3b47'; ctx.beginPath(); ctx.arc(receiver.x,receiver.y,7,0,Math.PI*2); ctx.fill();
 }
 
 function drawTheodolite() {
