@@ -10,3 +10,7 @@ button { border: 2px solid #dcf09a; background: #2f7046; color: white; padding: 
 button:hover { background: #489562; }
 #hud { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-around; gap: 8px; background: rgba(5,22,27,.82); border: 1px solid #a7c96d; padding: 8px; z-index: 2; font-size: 14px; }
 #controls { position: absolute; right: 10px; bottom: 10px; z-index: 4; display: flex; gap: 8px; }
+@media (max-width: 700px) {
+  #hud { flex-wrap: wrap; font-size: 11px; }
+  #controls button { padding: 6px 8px; font-size: 12px; }
+}

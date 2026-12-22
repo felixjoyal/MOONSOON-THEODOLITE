@@ -210,6 +210,11 @@ document.getElementById('start-button').addEventListener('click', () => {
   document.getElementById('hud').hidden = false;
   document.getElementById('controls').hidden = false;
   state.running = true; state.phase = 2; document.getElementById('phase').textContent='2'; render();
+  try {
+    const audio=new AudioContext(), oscillator=audio.createOscillator(), gain=audio.createGain();
+    oscillator.type='sine'; oscillator.frequency.value=440; gain.gain.value=.04;
+    oscillator.connect(gain).connect(audio.destination); oscillator.start(); oscillator.stop(audio.currentTime+.12);
+  } catch (_) {}
 });
 
 document.getElementById('pause-button').addEventListener('click',()=>{
