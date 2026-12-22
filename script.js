@@ -125,6 +125,7 @@ function drawGears() {
     ctx.fillStyle='#a9a9a0'; ctx.beginPath();
     for(let i=0;i<32;i++){const a=i*Math.PI/16, rr=i%2?r:r*.78; ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);} ctx.closePath(); ctx.fill(); ctx.restore();
   }
+  if(state.level===2){ctx.save();ctx.translate(755,430);ctx.rotate(-gearAngle*Math.PI/180);ctx.fillStyle='#8c8c82';ctx.beginPath();ctx.arc(0,0,70,0,Math.PI*2);ctx.fill();ctx.restore();}
 }
 
 function activateBridge() {
@@ -229,10 +230,17 @@ setInterval(()=>{
     const msg=document.getElementById('message'); msg.hidden=false;
     msg.innerHTML='<h2>LEVEL 1 COMPLETE</h2><p>Terrace systems secured.</p><button id="level2">Unlock Level 2</button>';
     document.getElementById('level2').onclick=()=>{
-      state.level=2; state.remaining=180; state.paused=false; msg.hidden=true;
+      state.level=2; state.remaining=120; state.paused=false; msg.hidden=true;
       document.getElementById('level').textContent='2'; document.getElementById('phase').textContent='11';
-      document.getElementById('timer').textContent='3:00';
+      document.getElementById('timer').textContent='2:00';
     };
+  }
+},500);
+
+setInterval(()=>{
+  if(state.running&&!state.paused&&state.level===2&&advanced.bridges.every(Boolean)&&advanced.gearsAligned&&state.water<95){
+    state.paused=true; const msg=document.getElementById('message');msg.hidden=false;
+    msg.innerHTML='<h2>MASTER ENGINEER</h2><p>Both bridges, gears and channels secured.</p><button onclick="location.reload()">Play Again</button>';
   }
 },500);
 
