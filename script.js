@@ -60,6 +60,13 @@ function render() {
   drawGears();
   drawSluice();
   drawDanger();
+  if(state.level===2)drawStorm();
+}
+
+function drawStorm(){
+  ctx.strokeStyle='rgba(220,240,255,.7)';ctx.lineWidth=2;
+  for(let i=0;i<70;i++){const x=(i*97+performance.now()/20)%W,y=(i*53+performance.now()/8)%H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-8,y+18);ctx.stroke();}
+  if(Math.floor(performance.now()/900)%7===0){ctx.strokeStyle='#fff6a3';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(640,100);ctx.lineTo(610,190);ctx.lineTo(650,170);ctx.stroke();}
 }
 
 function drawSecondTheodolite(){
@@ -204,6 +211,7 @@ document.getElementById('restart-button').addEventListener('click',()=>location.
 setInterval(()=>{
   if(!state.running||state.paused)return;
   state.remaining=Math.max(0,state.remaining-1);
+  if(state.level===2)state.water=Math.min(100,state.water+1);
   document.getElementById('timer').textContent=`${Math.floor(state.remaining/60)}:${String(state.remaining%60).padStart(2,'0')}`;
   if(state.remaining===0)gameOver('Time expired');
 },1000);
