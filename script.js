@@ -9,6 +9,7 @@ const platforms = [{x:0,y:600,w:1280,h:120},{x:0,y:600,w:420,h:120},{x:860,y:600
 const instrument = { x: 330, y: 536, horizontal: 0, vertical: 0 };
 const receiver = { x: 1030, y: 540 };
 const puzzle = { bridge: false, gears: false, gate: false };
+let gearAngle = 0;
 
 function drawEnvironment() {
   const sky = ctx.createLinearGradient(0, 0, 0, H);
@@ -40,6 +41,16 @@ function render() {
   drawTheodolite();
   drawLaser();
   if (puzzle.bridge) { ctx.fillStyle='#c7b889'; ctx.fillRect(420,590,440,18); }
+  drawGears();
+}
+
+function drawGears() {
+  gearAngle += puzzle.gears ? 2 : 0;
+  for (const [x,r,dir] of [[700,38,1],[790,28,-1]]) {
+    ctx.save(); ctx.translate(x,560); ctx.rotate(gearAngle*dir*Math.PI/180);
+    ctx.fillStyle='#a9a9a0'; ctx.beginPath();
+    for(let i=0;i<32;i++){const a=i*Math.PI/16, rr=i%2?r:r*.78; ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);} ctx.closePath(); ctx.fill(); ctx.restore();
+  }
 }
 
 function activateBridge() {
@@ -106,7 +117,7 @@ setInterval(updatePlayer, 1000/60);
 window.addEventListener('keydown', e => {
   keys[e.code]=true;
   if(['Space','ArrowUp','ArrowDown'].includes(e.code)) e.preventDefault();
-  if (e.code==='KeyE') activateBridge();
+  if (e.code==='KeyE') { activateBridge(); puzzle.gears=!puzzle.gears; document.getElementById('gear-status').textContent=puzzle.gears?'ALIGNED':'LOCKED'; }
 });
 window.addEventListener('keyup', e => { keys[e.code]=false; });
 
