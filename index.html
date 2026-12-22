@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monsoon Theodolite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" width="1280" height="720" aria-label="Monsoon Theodolite game"></canvas>
+    <section id="start-screen" class="overlay">
+      <h1>MONSOON THEODOLITE</h1>
+      <p>Survey the terraces. Cross the monsoon floods.</p>
+      <button id="start-button">Start Level 1</button>
+    </section>
+    <div id="hud" hidden>
+      <div>Level <b id="level">1</b> · Phase <b id="phase">1</b></div>
+      <div>Score <b id="score">0</b></div>
+      <div>Time <b id="timer">--</b></div>
+      <div>Theodolite <b id="angle">0°</b></div>
+      <div>Gears <b id="gear-status">LOCKED</b></div>
+      <div>Water <b id="water-status">0%</b></div>
+    </div>
+    <div id="controls" hidden>
+      <button id="pause-button">Pause</button>
+      <button id="restart-button">Restart</button>
+    </div>
+    <section id="message" class="overlay" hidden></section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
