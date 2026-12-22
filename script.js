@@ -3,6 +3,7 @@ const ctx = canvas.getContext('2d');
 const W = canvas.width, H = canvas.height;
 
 const state = { running: false, paused: false, level: 1, phase: 1, score: 0, water: 0 };
+state.remaining=300;
 const player = { x: 120, y: 552, w: 34, h: 48, vx: 0, vy: 0, grounded: false };
 const keys = {};
 const platforms = [{x:0,y:600,w:1280,h:120},{x:0,y:600,w:420,h:120},{x:860,y:600,w:420,h:120}];
@@ -152,5 +153,16 @@ document.getElementById('start-button').addEventListener('click', () => {
   document.getElementById('controls').hidden = false;
   state.running = true; state.phase = 2; document.getElementById('phase').textContent='2'; render();
 });
+
+document.getElementById('pause-button').addEventListener('click',()=>{
+  state.paused=!state.paused; document.getElementById('pause-button').textContent=state.paused?'Resume':'Pause';
+});
+document.getElementById('restart-button').addEventListener('click',()=>location.reload());
+setInterval(()=>{
+  if(!state.running||state.paused)return;
+  state.remaining=Math.max(0,state.remaining-1);
+  document.getElementById('timer').textContent=`${Math.floor(state.remaining/60)}:${String(state.remaining%60).padStart(2,'0')}`;
+  if(state.remaining===0)gameOver('Time expired');
+},1000);
 
 render();
