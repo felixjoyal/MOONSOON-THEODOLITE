@@ -6,6 +6,7 @@ const state = { running: false, paused: false, level: 1, phase: 1, score: 0, wat
 const player = { x: 120, y: 552, w: 34, h: 48, vx: 0, vy: 0, grounded: false };
 const keys = {};
 const platforms = [{x:0,y:600,w:1280,h:120},{x:0,y:600,w:420,h:120},{x:860,y:600,w:420,h:120}];
+const instrument = { x: 330, y: 536, horizontal: 0, vertical: 0 };
 
 function drawEnvironment() {
   const sky = ctx.createLinearGradient(0, 0, 0, H);
@@ -34,7 +35,28 @@ function render() {
   ctx.fillStyle='#26384a'; ctx.fillRect(player.x, player.y, player.w, player.h);
   ctx.fillStyle='#e6b77e'; ctx.fillRect(player.x+5, player.y+4, 24, 18);
   ctx.fillStyle='#1d4d91'; ctx.fillRect(player.x+4, player.y+22, 26, 26);
+  drawTheodolite();
 }
+
+function drawTheodolite() {
+  ctx.save(); ctx.translate(instrument.x, instrument.y);
+  ctx.strokeStyle='#29323a'; ctx.lineWidth=6;
+  ctx.beginPath(); ctx.moveTo(-18,64); ctx.lineTo(-6,8); ctx.moveTo(18,64); ctx.lineTo(6,8); ctx.moveTo(0,64); ctx.lineTo(0,8); ctx.stroke();
+  ctx.fillStyle='#d7a326'; ctx.fillRect(-24,0,48,18);
+  ctx.translate(0,-2); ctx.rotate(instrument.horizontal*Math.PI/180);
+  ctx.fillStyle='#f1ca45'; ctx.fillRect(-30,-6,60,12); ctx.fillStyle='#334'; ctx.fillRect(24,-4,18,8); ctx.restore();
+}
+
+function updateInstrument() {
+  if (!state.running || state.paused) return;
+  if (keys.KeyA) instrument.horizontal -= 1;
+  if (keys.KeyD) instrument.horizontal += 1;
+  if (keys.KeyW) instrument.vertical = Math.min(45, instrument.vertical+1);
+  if (keys.KeyS) instrument.vertical = Math.max(-45, instrument.vertical-1);
+  document.getElementById('angle').textContent = `${Math.round(instrument.horizontal)}° / ${Math.round(instrument.vertical)}°`;
+  render();
+}
+setInterval(updateInstrument, 1000/60);
 
 function updatePlayer() {
   if (!state.running || state.paused) return;
