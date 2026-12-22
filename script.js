@@ -101,7 +101,8 @@ function drawSluice() {
 
 function drawGears() {
   gearAngle += puzzle.gears ? 2 : 0;
-  for (const [x,r,dir] of [[700,38,1],[790,28,-1]]) {
+  const gearSet=state.level===2?[[620,46,1],[710,34,-1],[800,46,1],[890,30,-1]]:[[700,38,1],[790,28,-1]];
+  for (const [x,r,dir] of gearSet) {
     ctx.save(); ctx.translate(x,560); ctx.rotate(gearAngle*dir*Math.PI/180);
     ctx.fillStyle='#a9a9a0'; ctx.beginPath();
     for(let i=0;i<32;i++){const a=i*Math.PI/16, rr=i%2?r:r*.78; ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);} ctx.closePath(); ctx.fill(); ctx.restore();
@@ -174,7 +175,7 @@ window.addEventListener('keydown', e => {
   keys[e.code]=true;
   if(['Space','ArrowUp','ArrowDown'].includes(e.code)) e.preventDefault();
   if (e.code==='KeyE') {
-    if(state.level===2){activateAdvancedBridges();advanced.gearsAligned=!advanced.gearsAligned;}
+    if(state.level===2){activateAdvancedBridges();advanced.gearsAligned=!advanced.gearsAligned;puzzle.gears=advanced.gearsAligned;}
     else {activateBridge(); puzzle.gears=!puzzle.gears;}
     document.getElementById('gear-status').textContent=(state.level===2?advanced.gearsAligned:puzzle.gears)?'ALIGNED':'LOCKED';
   }
