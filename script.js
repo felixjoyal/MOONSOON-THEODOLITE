@@ -61,6 +61,13 @@ function render() {
   drawSluice();
   drawDanger();
   if(state.level===2)drawStorm();
+  if(state.level===2)drawAdvancedObstacles();
+}
+
+function drawAdvancedObstacles(){
+  const mx=560+Math.sin(performance.now()/800)*90;
+  ctx.fillStyle='#b39a68';ctx.fillRect(mx,540,120,16);
+  ctx.save();ctx.translate(720,430);ctx.rotate(performance.now()/1200);ctx.fillStyle='#8b3d32';ctx.fillRect(-70,-8,140,16);ctx.restore();
 }
 
 function drawStorm(){
