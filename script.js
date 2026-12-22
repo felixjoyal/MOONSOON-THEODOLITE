@@ -165,4 +165,16 @@ setInterval(()=>{
   if(state.remaining===0)gameOver('Time expired');
 },1000);
 
+setInterval(()=>{
+  if(state.running&&!state.paused&&puzzle.bridge&&puzzle.gears&&puzzle.gate&&state.level===1){
+    state.paused=true;
+    const msg=document.getElementById('message'); msg.hidden=false;
+    msg.innerHTML='<h2>LEVEL 1 COMPLETE</h2><p>Terrace systems secured.</p><button id="level2">Unlock Level 2</button>';
+    document.getElementById('level2').onclick=()=>{
+      state.level=2; state.remaining=180; state.paused=false; msg.hidden=true;
+      document.getElementById('level').textContent='2'; document.getElementById('phase').textContent='11';
+    };
+  }
+},500);
+
 render();
