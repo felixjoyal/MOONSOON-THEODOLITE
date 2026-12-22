@@ -10,6 +10,7 @@ const instrument = { x: 330, y: 536, horizontal: 0, vertical: 0 };
 const receiver = { x: 1030, y: 540 };
 const puzzle = { bridge: false, gears: false, gate: false };
 let gearAngle = 0;
+const rocks=[{x:480,y:200,v:1},{x:920,y:150,v:.7}];
 
 function drawEnvironment() {
   const sky = ctx.createLinearGradient(0, 0, 0, H);
@@ -43,6 +44,21 @@ function render() {
   if (puzzle.bridge) { ctx.fillStyle='#c7b889'; ctx.fillRect(420,590,440,18); }
   drawGears();
   drawSluice();
+  drawDanger();
+}
+
+function drawDanger() {
+  rocks.forEach(r=>{ r.y+=r.v; if(r.y>570){r.y=120;r.v+=.05;} ctx.fillStyle='#776e64'; ctx.beginPath(); ctx.arc(r.x,r.y,12,0,Math.PI*2); ctx.fill();
+    if(Math.abs(r.x-player.x)<25 && Math.abs(r.y-(player.y+20))<25) gameOver('Hit by falling debris');
+  });
+  if(state.water>=95) gameOver('Flood warning - channel overflow');
+  if(state.water>=80){ctx.fillStyle='#ffcf33';ctx.font='28px sans-serif';ctx.fillText('FLOOD WARNING',500,110);}
+}
+
+function gameOver(reason) {
+  if(state.paused) return;
+  state.paused=true;
+  const msg=document.getElementById('message'); msg.hidden=false; msg.innerHTML=`<h2>GAME OVER</h2><p>${reason}</p><button onclick="location.reload()">Restart</button>`;
 }
 
 function drawSluice() {
