@@ -8,6 +8,7 @@ const keys = {};
 const platforms = [{x:0,y:600,w:1280,h:120},{x:0,y:600,w:420,h:120},{x:860,y:600,w:420,h:120}];
 const instrument = { x: 330, y: 536, horizontal: 0, vertical: 0 };
 const receiver = { x: 1030, y: 540 };
+const puzzle = { bridge: false, gears: false, gate: false };
 
 function drawEnvironment() {
   const sky = ctx.createLinearGradient(0, 0, 0, H);
@@ -38,6 +39,14 @@ function render() {
   ctx.fillStyle='#1d4d91'; ctx.fillRect(player.x+4, player.y+22, 26, 26);
   drawTheodolite();
   drawLaser();
+  if (puzzle.bridge) { ctx.fillStyle='#c7b889'; ctx.fillRect(420,590,440,18); }
+}
+
+function activateBridge() {
+  const tx=receiver.x-instrument.x, ty=receiver.y-instrument.y;
+  if (Math.abs(instrument.horizontal-Math.atan2(ty,tx)*180/Math.PI)<7 && !puzzle.bridge) {
+    puzzle.bridge=true; state.score+=200; document.getElementById('score').textContent=state.score;
+  }
 }
 
 function drawLaser() {
@@ -94,7 +103,11 @@ function updatePlayer() {
 }
 
 setInterval(updatePlayer, 1000/60);
-window.addEventListener('keydown', e => { keys[e.code]=true; if(['Space','ArrowUp','ArrowDown'].includes(e.code)) e.preventEventDefault?.(); });
+window.addEventListener('keydown', e => {
+  keys[e.code]=true;
+  if(['Space','ArrowUp','ArrowDown'].includes(e.code)) e.preventDefault();
+  if (e.code==='KeyE') activateBridge();
+});
 window.addEventListener('keyup', e => { keys[e.code]=false; });
 
 document.getElementById('start-button').addEventListener('click', () => {
