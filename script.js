@@ -12,6 +12,7 @@ const instruments=[instrument,{x:920,y:536,horizontal:0,vertical:0}];
 let activeInstrument=0;
 const receiver = { x: 1030, y: 540 };
 const puzzle = { bridge: false, gears: false, gate: false };
+const advanced={bridges:[false,false],gearsAligned:false,channels:[false,false,false]};
 let gearAngle = 0;
 const rocks=[{x:480,y:200,v:1},{x:920,y:150,v:.7}];
 
@@ -51,6 +52,11 @@ function render() {
   if(state.level===2)drawSecondTheodolite();
   drawLaser();
   if (puzzle.bridge) { ctx.fillStyle='#c7b889'; ctx.fillRect(420,590,440,18); }
+  if(state.level===2){
+    ctx.fillStyle='#c7b889';
+    if(advanced.bridges[0])ctx.fillRect(390,590,170,18);
+    if(advanced.bridges[1])ctx.fillRect(830,590,170,18);
+  }
   drawGears();
   drawSluice();
   drawDanger();
@@ -65,6 +71,12 @@ canvas.addEventListener('click',e=>{
   const rect=canvas.getBoundingClientRect(), x=(e.clientX-rect.left)*W/rect.width;
   activeInstrument=x<W/2?0:1;
 });
+
+function activateAdvancedBridges(){
+  if(state.level!==2)return;
+  advanced.bridges=[true,true]; state.score+=400;
+  document.getElementById('score').textContent=state.score;
+}
 
 function drawDanger() {
   rocks.forEach(r=>{ r.y+=r.v; if(r.y>570){r.y=120;r.v+=.05;} ctx.fillStyle='#776e64'; ctx.beginPath(); ctx.arc(r.x,r.y,12,0,Math.PI*2); ctx.fill();
@@ -161,7 +173,11 @@ setInterval(updatePlayer, 1000/60);
 window.addEventListener('keydown', e => {
   keys[e.code]=true;
   if(['Space','ArrowUp','ArrowDown'].includes(e.code)) e.preventDefault();
-  if (e.code==='KeyE') { activateBridge(); puzzle.gears=!puzzle.gears; document.getElementById('gear-status').textContent=puzzle.gears?'ALIGNED':'LOCKED'; }
+  if (e.code==='KeyE') {
+    if(state.level===2){activateAdvancedBridges();advanced.gearsAligned=!advanced.gearsAligned;}
+    else {activateBridge(); puzzle.gears=!puzzle.gears;}
+    document.getElementById('gear-status').textContent=(state.level===2?advanced.gearsAligned:puzzle.gears)?'ALIGNED':'LOCKED';
+  }
   if (e.code==='KeyG') { puzzle.gate=!puzzle.gate; state.water=puzzle.gate?65:30; }
 });
 window.addEventListener('keyup', e => { keys[e.code]=false; });
